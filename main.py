@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Late Again — Funniest One-Line Excuse (make.fun program/v1).
+
+Writes a single original one-line excuse for being late to work to
+/output/entry.txt. Fully deterministic: no input, no randomness, no
+network — the same fixed line every run.
+"""
+
+import os
+
+ENTRY = (
+    "Sorry I'm late \u2014 a goose claimed my driveway as its territory "
+    "and I had to negotiate a peace treaty before it would let me leave."
+)
+
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
